@@ -1,0 +1,32 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Nearby Submissions</h2>
+<ul>
+    {% for submission in submissions %}
+        <li>
+            <img src="{{ submission.image.url }}" width="100"><br>
+            <strong>Description:</strong> {{ submission.description }}<br>
+
+            <!-- Google Maps Link -->
+            <strong>Location:</strong> 
+            <a href="https://www.google.com/maps/search/?api=1&query={{ submission.latitude }},{{ submission.longitude }}" target="_blank">
+                View on Google Maps
+            </a><br>
+
+            <!-- Select Visit Date Form -->
+            <form method="POST" action="{% url 'select_visit' submission.id %}">
+                {% csrf_token %}
+                <label for="visit_date">Select Visit Date:</label>
+                <input type="date" name="visit_date" required>
+                <button type="submit">Confirm Visit</button>
+            </form>
+        </li>
+        <hr>
+    {% endfor %}
+</ul>
+
+
+
+
+{% endblock %}

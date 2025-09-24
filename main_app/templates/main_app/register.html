@@ -1,0 +1,88 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Register</h2>
+
+    <!-- Show Form Errors -->
+    {% if form.errors %}
+        <div class="alert alert-danger">
+            <ul>
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        <li><strong>{{ field|title }}:</strong> {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="POST" action="{% url 'register' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <input type="text" class="form-control" name="username" placeholder="Username" required>
+        </div>
+
+        <div class="mb-3">
+            <input type="tel" class="form-control" name="phone_number" placeholder="Phone Number" required>
+        </div>
+
+        <div class="mb-3">
+            <input type="password" class="form-control" name="password1" placeholder="Password" required>
+        </div>
+
+        <div class="mb-3">
+            <input type="password" class="form-control" name="password2" placeholder="Confirm Password" required>
+        </div>
+
+        <div class="form-check mb-3">
+            <input type="checkbox" class="form-check-input" id="is_ngo" name="is_ngo">
+            <label class="form-check-label" for="is_ngo">Register as NGO</label>
+        </div>
+
+        <!-- Location Inputs (Hidden until NGO is checked) -->
+        <div id="ngoFields" style="display: none;">
+            <div class="mb-3">
+                <input type="text" class="form-control" id="latitude" name="latitude" placeholder="Latitude (NGO only)">
+            </div>
+            <div class="mb-3">
+                <input type="text" class="form-control" id="longitude" name="longitude" placeholder="Longitude (NGO only)">
+            </div>
+            <button type="button" class="btn btn-success" onclick="getLocation()">Get My Location</button>
+
+            <div class="mb-3 mt-3">
+                <label for="ngo_id" class="form-label">Upload NGO ID (Required for NGOs)</label>
+                <input type="file" class="form-control" id="ngo_id" name="ngo_id">
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Register</button>
+    </form>
+</div>
+
+<script>
+    // Show/Hide NGO fields based on checkbox selection
+    document.getElementById('is_ngo').addEventListener('change', function() {
+        const ngoFields = document.getElementById('ngoFields');
+        ngoFields.style.display = this.checked ? 'block' : 'none';
+    });
+
+    // Function to get user's location
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                function(position) {
+                    document.getElementById('latitude').value = position.coords.latitude;
+                    document.getElementById('longitude').value = position.coords.longitude;
+                },
+                function(error) {
+                    alert('Error getting location. Make sure location services are enabled.');
+                }
+            );
+        } else {
+            alert('Geolocation is not supported by your browser.');
+        }
+    }
+</script>
+{% endblock %}

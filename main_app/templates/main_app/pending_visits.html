@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Pending Visits</h2>
+<ul>
+    {% for submission in submissions %}
+        <li>
+            <img src="{{ submission.image.url }}" width="100"><br>
+            <strong>Description:</strong> {{ submission.description }}<br>
+
+            <strong>Location:</strong> 
+            <a href="https://www.google.com/maps/search/?api=1&query={{ submission.latitude }},{{ submission.longitude }}" target="_blank">
+                View on Google Maps
+            </a><br>
+
+            <form method="POST" action="{% url 'resolve_submission' submission.id %}" enctype="multipart/form-data">
+                {% csrf_token %}
+                <label for="resolved_image">Upload Resolved Image:</label>
+                <input type="file" name="resolved_image" required>
+                <button type="submit">Mark as Resolved</button>
+            </form>
+        </li>
+        <hr>
+    {% endfor %}
+</ul>
+{% endblock %}

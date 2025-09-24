@@ -1,0 +1,73 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<style>
+    .container {
+        max-width: 800px;
+        margin: auto;
+        padding: 20px;
+    }
+    .card {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 20px;
+        margin-bottom: 20px;
+        background-color: #fff;
+    }
+    .card img {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 8px;
+        margin-top: 10px;
+    }
+    .card h4 {
+        color: #007bff;
+    }
+    .btn-maps {
+        display: inline-block;
+        padding: 8px 12px;
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-top: 10px;
+        transition: background 0.3s;
+    }
+    .btn-maps:hover {
+        background-color: #218838;
+    }
+</style>
+
+<div class="container">
+    <h2 class="text-center text-success mb-4">Successful Visits</h2>
+
+    {% for submission in submissions %}
+        <div class="card">
+            <h4>Description:</h4>
+            <p>{{ submission.description }}</p>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <strong>Before:</strong>
+                    <img src="{{ submission.image.url }}" alt="Before">
+                </div>
+                <div class="col-md-6">
+                    <strong>After:</strong>
+                    <img src="{{ submission.resolved_image.url }}" alt="After">
+                </div>
+            </div>
+
+            <p><strong>Resolved by:</strong> {{ submission.assigned_ngo.username }}</p>
+            <p><strong>Location:</strong> 
+                <a href="https://www.google.com/maps/search/?api=1&query={{ submission.latitude }},{{ submission.longitude }}" 
+                   class="btn-maps" target="_blank">
+                    View on Google Maps
+                </a>
+            </p>
+        </div>
+    {% empty %}
+        <p class="text-center">No successful visits available.</p>
+    {% endfor %}
+</div>
+{% endblock %}

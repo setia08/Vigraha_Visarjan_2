@@ -1,0 +1,39 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<h2>Your Submitted Issues</h2>
+
+{% if user_requests %}
+    <ul>
+        {% for request in user_requests %}
+            <li>
+                <strong>Description:</strong> {{ request.description }}<br>
+                <strong>Latitude:</strong> {{ request.latitude }}, <strong>Longitude:</strong> {{ request.longitude }}<br>
+                <strong>Status:</strong> 
+                {% if request.is_resolved %}
+                    ✅ <strong>Resolved</strong><br>
+                    <strong>Before & After Comparison:</strong><br>
+                    <div style="display: flex; gap: 20px;">
+                        <div>
+                            <strong>Before:</strong><br>
+                            <img src="{{ request.image.url }}" width="150">
+                        </div>
+                        <div>
+                            <strong>After:</strong><br>
+                            <img src="{{ request.resolved_image.url }}" width="150">
+                        </div>
+                    </div>
+                {% elif request.assigned_ngo %}
+                    🔄 In Progress (Handled by: {{ request.assigned_ngo.username }})<br>
+                {% else %}
+                    ⏳ Waiting for NGO to accept
+                {% endif %}
+            </li>
+            <hr>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>You have not submitted any requests yet.</p>
+{% endif %}
+
+{% endblock %}
